@@ -309,7 +309,8 @@
         "categories": [
           "A型",
           "B型",
-          "O型"
+          "O型",
+          "AB型"
         ],
         "category_labels": {
           "0": "A型",
@@ -322,7 +323,10 @@
         "kind": "categorical",
         "mapping": {},
         "mode": "onehot",
-        "name": "血型"
+        "name": "血型",
+        "extra_categories": [
+          "AB型"
+        ]
       },
       {
         "categories": [
@@ -346,7 +350,8 @@
       {
         "categories": [
           "正常",
-          "肿大"
+          "肿大",
+          "切除"
         ],
         "category_labels": {
           "0": "正常",
@@ -357,12 +362,16 @@
         "kind": "categorical",
         "mapping": {},
         "mode": "onehot",
-        "name": "脾"
+        "name": "脾",
+        "extra_categories": [
+          "切除"
+        ]
       },
       {
         "categories": [
           "β型",
-          "混合型"
+          "混合型",
+          "α型"
         ],
         "category_labels": {
           "0": "α型",
@@ -374,7 +383,10 @@
         "kind": "categorical",
         "mapping": {},
         "mode": "onehot",
-        "name": "基因型"
+        "name": "基因型",
+        "extra_categories": [
+          "α型"
+        ]
       }
     ],
     "numeric_columns": [
@@ -1312,7 +1324,7 @@
       "included": false,
       "note": "部署包不含背景数据。树模型使用 TreeExplainer（不依赖背景）；组内包的最佳模型 GPR 用模型自带训练点固定种子抽 60 行作 KernelSHAP 背景（不新增泄露面，仅限组内使用）；其它非树模型若无背景则退化为零背景近似，并在页面明确标注。"
     },
-    "generated_at": "2026-12-14T22:27:31",
+    "generated_at": "2026-12-14T23:21:33",
     "notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程。"
   },
   "notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程；最佳模型依赖训练点，无法在不泄露数据的前提下对外发布。"

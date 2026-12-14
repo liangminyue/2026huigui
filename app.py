@@ -287,9 +287,9 @@ def main() -> None:
     if r2 is not None or mae is not None:
         col_r2, col_mae = st.columns(2)
         if r2 is not None:
-            col_r2.metric("内部验证 R²", f"{r2:.4f}", help="越接近 1，模型解释力越强。")
+            col_r2.metric("内部验证 R²", f"{r2:.2f}", help="越接近 1，模型解释力越强。")
         if mae is not None:
-            col_mae.metric("内部验证 MAE", f"{mae:.4f}", help="平均绝对误差，与结局同单位；越小越准。")
+            col_mae.metric("内部验证 MAE", f"{mae:.2f}", help="平均绝对误差，与结局同单位；越小越准。")
 
     # ---- 代理模型声明（任何展示模型名的位置都必须说明线上代理 vs 论文最佳模型） ----
     if flags.get("is_proxy"):
@@ -310,12 +310,22 @@ def main() -> None:
     # =========================================================================
     st.markdown("---")
     st.subheader("🧮 单样本预测")
-    st.write("按入模特征逐项录入；默认值取训练集统计量。鼠标悬停在输入框问号上可查看该特征的合理范围。")
+    # 只渲染模型入模特征对应的原始列（required_inputs）：未入模的原始列在线推理
+    # 自动取训练统计量兜底，对预测无任何影响；全部 20 列平铺会让用户误以为都是模型特征。
+    schema_items = bundle.feature_schema.get("features", [])
+    required_set = set(bundle.required_inputs or [])
+    form_items = [item for item in schema_items if item["name"] in required_set] or schema_items
+    hidden_count = len(schema_items) - len(form_items)
+    st.write(
+        f"按模型入模特征录入以下 {len(form_items)} 项原始指标"
+        + (f"（其余 {hidden_count} 个原始列未入模，自动按训练统计量取值，已省略）" if hidden_count > 0 else "")
+        + "。鼠标悬停在输入框问号上可查看该特征的合理范围。"
+    )
 
     with st.form("single_sample_form"):
         columns = st.columns(2)
         record: dict[str, object] = {}
-        for index, item in enumerate(bundle.feature_schema.get("features", [])):
+        for index, item in enumerate(form_items):
             column = columns[index % 2]
             label = item["name"] + ("（数值）" if item["kind"] == "numeric" else "（类别）")
             if item["kind"] == "numeric":
@@ -326,7 +336,7 @@ def main() -> None:
                     else "缺少训练集范围信息，请按临床经验录入"
                 )
                 record[item["name"]] = column.number_input(
-                    label, value=default, step=step, format="%.4f", help=tip
+                    label, value=default, step=step, format="%.2f", help=tip
                 )
             else:
                 categories = list(item.get("categories", []))
@@ -334,6 +344,11 @@ def main() -> None:
                 options = ["（缺失）"] + categories
                 fill_value = item.get("fill_value")
                 default_index = options.index(fill_value) if fill_value in options else 0
+                extra = item.get("extra_categories") or []
+                tip = (
+                    f"可选 {len(categories)} 类"
+                    + (f"（含 {len(extra)} 个训练集未见类别，选后按“其他类”效应处理）" if extra else "")
+                )
 
                 def _format_option(code: str, labels: dict = labels) -> str:
                     """下拉框展示中文标签；返回给模型的值仍是原始编码。"""
@@ -342,7 +357,7 @@ def main() -> None:
                     return _label_for(labels, code)
 
                 choice = column.selectbox(
-                    label, options, index=default_index, format_func=_format_option
+                    label, options, index=default_index, format_func=_format_option, help=tip
                 )
                 record[item["name"]] = None if choice == "（缺失）" else choice
 
@@ -352,7 +367,7 @@ def main() -> None:
             threshold = st.number_input(
                 f"用于计算 P({target} ≤ c)",
                 value=float(default_threshold) if default_threshold is not None else 0.0,
-                format="%.4f",
+                format="%.2f",
                 help=(
                     "回归任务的「概率」是 P(Y ≤ c) = Φ((c−μ)/σ)，不是分类阳性概率。"
                     "默认取训练集结局中位数，可按临床阈值调整。"
@@ -375,7 +390,7 @@ def main() -> None:
 
         # 三项核心输出
         m1, m2, m3 = st.columns(3)
-        m1.metric(f"预测 {target}", f"{result['prediction']:.4f}")
+        m1.metric(f"预测 {target}", f"{result['prediction']:.2f}")
         if interval:
             level_text = f"{int(round(100 * float(interval['level'])))}%"
             is_posterior = interval.get("method") == "gpr_posterior"
@@ -398,7 +413,7 @@ def main() -> None:
         if interval:
             st.caption(
                 f"区间口径：{interval.get('method_cn') or interval.get('method')}；"
-                f"σ={interval['sigma']:.4f}。{interval.get('note') or ''}"
+                f"σ={interval['sigma']:.2f}。{interval.get('note') or ''}"
             )
         if probability:
             st.caption(f"概率口径：{probability['note']}本次 c={probability['threshold']:g}。")
@@ -430,7 +445,7 @@ def main() -> None:
                 frame = _contribution_frame(contributions, float(base_value))
                 total = float(sum(item["贡献"] for item in frame.to_dict("records")))
                 st.caption(
-                    f"基值={base_value:.4f}｜Σ贡献={total:+.4f}｜最终预测={result['prediction']:.4f}"
+                    f"基值={base_value:.2f}｜Σ贡献={total:+.2f}｜最终预测={result['prediction']:.2f}"
                     "（灰色虚线=基值，绿色虚线=最终预测；红色推高、蓝色拉低）"
                 )
                 st.altair_chart(
