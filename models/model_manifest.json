@@ -1,0 +1,1319 @@
+{
+  "algorithm": "xgboost",
+  "config_sha256": "c361da61150470e6b775f3fa7b66edb8eaefdb146f7f7fd18a20ea8363f7e672",
+  "created_at": "2026-12-14T21:11:58",
+  "feature_schema": {
+    "categorical_columns": [
+      "性别",
+      "血型",
+      "肝",
+      "脾",
+      "基因型"
+    ],
+    "feature_names": [
+      "输血量",
+      "年龄",
+      "体重",
+      "WBC",
+      "NEU#",
+      "LYM#",
+      "MON#",
+      "EOS#",
+      "输血前Hb",
+      "PLT",
+      "TBIL",
+      "DBIL",
+      "ALT",
+      "AST",
+      "血袋储存时长",
+      "性别",
+      "血型=A型",
+      "血型=B型",
+      "血型=O型",
+      "肝",
+      "脾=正常",
+      "脾=肿大",
+      "基因型=β型",
+      "基因型=混合型"
+    ],
+    "features": [
+      {
+        "fill_value": 2.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "输血量",
+        "outlier_bounds": null,
+        "scale": {
+          "mean": 2.215962441314554,
+          "std": 0.5886872787859175
+        }
+      },
+      {
+        "fill_value": 13.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "年龄",
+        "outlier_bounds": {
+          "iqr": 6.0,
+          "lower": 2.0,
+          "q1": 11.0,
+          "q3": 17.0,
+          "upper": 26.0
+        },
+        "scale": {
+          "mean": 13.556338028169014,
+          "std": 4.812236917343924
+        }
+      },
+      {
+        "fill_value": 32.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "体重",
+        "outlier_bounds": {
+          "iqr": 13.725000000000001,
+          "lower": 5.6874999999999964,
+          "q1": 26.275,
+          "q3": 40.0,
+          "upper": 60.587500000000006
+        },
+        "scale": {
+          "mean": 33.78072183098592,
+          "std": 10.66281897676173
+        }
+      },
+      {
+        "fill_value": 5.91,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "WBC",
+        "outlier_bounds": {
+          "iqr": 3.5149999999999997,
+          "lower": 0.0,
+          "q1": 4.4825,
+          "q3": 7.9975,
+          "upper": 13.27
+        },
+        "scale": {
+          "mean": 6.57631455399061,
+          "std": 2.9823057665325576
+        }
+      },
+      {
+        "fill_value": 3.0149999999999997,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "NEU#",
+        "outlier_bounds": {
+          "iqr": 2.1350000000000002,
+          "lower": 0.0,
+          "q1": 2.19,
+          "q3": 4.325,
+          "upper": 7.527500000000001
+        },
+        "scale": {
+          "mean": 3.441889671361502,
+          "std": 1.7547065925933323
+        }
+      },
+      {
+        "fill_value": 2.045,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "LYM#",
+        "outlier_bounds": {
+          "iqr": 1.3850000000000002,
+          "lower": 0.0,
+          "q1": 1.56,
+          "q3": 2.9450000000000003,
+          "upper": 5.022500000000001
+        },
+        "scale": {
+          "mean": 2.3972844901005543,
+          "std": 1.1771055523488398
+        }
+      },
+      {
+        "fill_value": 0.36,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "MON#",
+        "outlier_bounds": {
+          "iqr": 0.29000000000000004,
+          "lower": 0.0,
+          "q1": 0.26,
+          "q3": 0.55,
+          "upper": 0.9850000000000001
+        },
+        "scale": {
+          "mean": 0.4212366343412634,
+          "std": 0.23944741560106808
+        }
+      },
+      {
+        "fill_value": 0.12,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "EOS#",
+        "outlier_bounds": {
+          "iqr": 0.16,
+          "lower": 0.0,
+          "q1": 0.06,
+          "q3": 0.22,
+          "upper": 0.45999999999999996
+        },
+        "scale": {
+          "mean": 0.159037558685446,
+          "std": 0.1318655008955502
+        }
+      },
+      {
+        "fill_value": 77.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "输血前Hb",
+        "outlier_bounds": {
+          "iqr": 19.0,
+          "lower": 36.5,
+          "q1": 65.0,
+          "q3": 84.0,
+          "upper": 112.5
+        },
+        "scale": {
+          "mean": 73.2406103286385,
+          "std": 16.1807997447182
+        }
+      },
+      {
+        "fill_value": 316.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "PLT",
+        "outlier_bounds": {
+          "iqr": 222.0,
+          "lower": 0.0,
+          "q1": 203.0,
+          "q3": 425.0,
+          "upper": 758.0
+        },
+        "scale": {
+          "mean": 347.4342723004695,
+          "std": 190.27546537092752
+        }
+      },
+      {
+        "fill_value": 35.1,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "TBIL",
+        "outlier_bounds": {
+          "iqr": 28.174999999999997,
+          "lower": 0.0,
+          "q1": 23.85,
+          "q3": 52.025,
+          "upper": 94.2875
+        },
+        "scale": {
+          "mean": 38.54971737055762,
+          "std": 18.051728811851223
+        }
+      },
+      {
+        "fill_value": 12.1,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "DBIL",
+        "outlier_bounds": {
+          "iqr": 8.000000000000002,
+          "lower": 0.0,
+          "q1": 8.6,
+          "q3": 16.6,
+          "upper": 28.600000000000005
+        },
+        "scale": {
+          "mean": 12.721733260521125,
+          "std": 5.175897144432911
+        }
+      },
+      {
+        "fill_value": 26.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "ALT",
+        "outlier_bounds": {
+          "iqr": 38.0,
+          "lower": 0.0,
+          "q1": 13.0,
+          "q3": 51.0,
+          "upper": 108.0
+        },
+        "scale": {
+          "mean": 36.0968268718832,
+          "std": 28.891027701937276
+        }
+      },
+      {
+        "fill_value": 35.0,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "AST",
+        "outlier_bounds": {
+          "iqr": 25.0,
+          "lower": 0.0,
+          "q1": 25.0,
+          "q3": 50.0,
+          "upper": 87.5
+        },
+        "scale": {
+          "mean": 40.95483198096376,
+          "std": 20.98942349896103
+        }
+      },
+      {
+        "fill_value": 13.004999999999999,
+        "impute_strategy": "mice",
+        "kind": "numeric",
+        "name": "血袋储存时长",
+        "outlier_bounds": {
+          "iqr": 7.969999999999999,
+          "lower": 0.0,
+          "q1": 9.07,
+          "q3": 17.04,
+          "upper": 28.994999999999997
+        },
+        "scale": {
+          "mean": 14.200868544600938,
+          "std": 6.643714894728535
+        }
+      },
+      {
+        "categories": [
+          "女",
+          "男"
+        ],
+        "category_labels": {
+          "0": "女",
+          "1": "男"
+        },
+        "fill_value": "男",
+        "impute_strategy": "mode",
+        "kind": "categorical",
+        "mapping": {
+          "女": 0,
+          "男": 1
+        },
+        "mode": "binary",
+        "name": "性别"
+      },
+      {
+        "categories": [
+          "A型",
+          "B型",
+          "O型"
+        ],
+        "category_labels": {
+          "0": "A型",
+          "1": "B型",
+          "2": "O型",
+          "3": "AB型"
+        },
+        "fill_value": "O型",
+        "impute_strategy": "mode",
+        "kind": "categorical",
+        "mapping": {},
+        "mode": "onehot",
+        "name": "血型"
+      },
+      {
+        "categories": [
+          "正常",
+          "肿大"
+        ],
+        "category_labels": {
+          "0": "正常",
+          "1": "肿大"
+        },
+        "fill_value": "正常",
+        "impute_strategy": "mode",
+        "kind": "categorical",
+        "mapping": {
+          "正常": 0,
+          "肿大": 1
+        },
+        "mode": "binary",
+        "name": "肝"
+      },
+      {
+        "categories": [
+          "正常",
+          "肿大"
+        ],
+        "category_labels": {
+          "0": "正常",
+          "1": "肿大"
+        },
+        "fill_value": "正常",
+        "impute_strategy": "mode",
+        "kind": "categorical",
+        "mapping": {},
+        "mode": "onehot",
+        "name": "脾"
+      },
+      {
+        "categories": [
+          "β型",
+          "混合型"
+        ],
+        "category_labels": {
+          "0": "α型",
+          "1": "β型",
+          "2": "混合型"
+        },
+        "fill_value": "β型",
+        "impute_strategy": "mode",
+        "kind": "categorical",
+        "mapping": {},
+        "mode": "onehot",
+        "name": "基因型"
+      }
+    ],
+    "numeric_columns": [
+      "输血量",
+      "年龄",
+      "体重",
+      "WBC",
+      "NEU#",
+      "LYM#",
+      "MON#",
+      "EOS#",
+      "输血前Hb",
+      "PLT",
+      "TBIL",
+      "DBIL",
+      "ALT",
+      "AST",
+      "血袋储存时长"
+    ],
+    "value_labels": {
+      "基因型": {
+        "0": "α型",
+        "1": "β型",
+        "2": "混合型"
+      },
+      "性别": {
+        "0": "女",
+        "1": "男"
+      },
+      "肝": {
+        "0": "正常",
+        "1": "肿大"
+      },
+      "脾": {
+        "0": "正常",
+        "1": "肿大"
+      },
+      "血型": {
+        "0": "A型",
+        "1": "B型",
+        "2": "O型",
+        "3": "AB型"
+      }
+    }
+  },
+  "metrics": {
+    "ci": {
+      "mae": {
+        "ci_lower": 4.1924327608,
+        "ci_method": "percentile",
+        "ci_upper": 5.210910146,
+        "estimate": 4.6959975382
+      },
+      "mape": {
+        "ci_lower": 4.5708467509,
+        "ci_method": "percentile",
+        "ci_upper": 5.7401490391,
+        "estimate": 5.1727647249
+      },
+      "mse": {
+        "ci_lower": 26.9039885396,
+        "ci_method": "percentile",
+        "ci_upper": 42.3919362843,
+        "estimate": 34.371733854
+      },
+      "r2": {
+        "ci_lower": 0.8289952545,
+        "ci_method": "percentile",
+        "ci_upper": 0.8960461631,
+        "estimate": 0.867612549
+      },
+      "rmse": {
+        "ci_lower": 5.1869054475,
+        "ci_method": "percentile",
+        "ci_upper": 6.5109089897,
+        "estimate": 5.8627411553
+      }
+    },
+    "test": {
+      "r2": 0.859408,
+      "rmse": 6.041677,
+      "mae": 4.70122,
+      "n": 183
+    },
+    "train": {
+      "mae": 3.1670596851,
+      "mape": 3.5598932188,
+      "mse": 17.1861074148,
+      "n": 426,
+      "r2": 0.9511405585,
+      "rmse": 4.1456130325
+    },
+    "proxy_of": {
+      "mae": 4.6959975382,
+      "n": 183,
+      "r2": 0.867612549,
+      "rmse": 5.8627411553
+    }
+  },
+  "model_features": [
+    "输血量",
+    "年龄",
+    "体重",
+    "WBC",
+    "LYM#",
+    "EOS#",
+    "输血前Hb",
+    "PLT",
+    "性别",
+    "血型=A型",
+    "肝",
+    "脾=正常"
+  ],
+  "model_file": "proxy_xgboost.joblib",
+  "preprocess_params": {
+    "categorical_columns": [
+      "性别",
+      "血型",
+      "肝",
+      "脾",
+      "基因型"
+    ],
+    "encoder": {
+      "columns": {
+        "基因型": {
+          "all_categories": [
+            "α型",
+            "β型",
+            "混合型"
+          ],
+          "categories": [
+            "β型",
+            "混合型"
+          ],
+          "has_missing": false,
+          "mode": "onehot"
+        },
+        "性别": {
+          "categories": [
+            "女",
+            "男"
+          ],
+          "has_missing": false,
+          "mapping": {
+            "女": 0,
+            "男": 1
+          },
+          "missing_value": 0,
+          "mode": "binary",
+          "unseen_value": 0
+        },
+        "肝": {
+          "categories": [
+            "正常",
+            "肿大"
+          ],
+          "has_missing": false,
+          "mapping": {
+            "正常": 0,
+            "肿大": 1
+          },
+          "missing_value": 0,
+          "mode": "binary",
+          "unseen_value": 0
+        },
+        "脾": {
+          "all_categories": [
+            "切除",
+            "正常",
+            "肿大"
+          ],
+          "categories": [
+            "正常",
+            "肿大"
+          ],
+          "has_missing": false,
+          "mode": "onehot"
+        },
+        "血型": {
+          "all_categories": [
+            "AB型",
+            "A型",
+            "B型",
+            "O型"
+          ],
+          "categories": [
+            "A型",
+            "B型",
+            "O型"
+          ],
+          "has_missing": false,
+          "mode": "onehot"
+        }
+      },
+      "drop_first": true,
+      "missing_token": "__缺失__",
+      "output_columns": [
+        "性别",
+        "血型=A型",
+        "血型=B型",
+        "血型=O型",
+        "肝",
+        "脾=正常",
+        "脾=肿大",
+        "基因型=β型",
+        "基因型=混合型"
+      ]
+    },
+    "feature_names": [
+      "输血量",
+      "年龄",
+      "体重",
+      "WBC",
+      "NEU#",
+      "LYM#",
+      "MON#",
+      "EOS#",
+      "输血前Hb",
+      "PLT",
+      "TBIL",
+      "DBIL",
+      "ALT",
+      "AST",
+      "血袋储存时长",
+      "性别",
+      "血型=A型",
+      "血型=B型",
+      "血型=O型",
+      "肝",
+      "脾=正常",
+      "脾=肿大",
+      "基因型=β型",
+      "基因型=混合型"
+    ],
+    "fit_rows": 426,
+    "flag_as_feature": false,
+    "flag_columns": [
+      "年龄__outlier",
+      "体重__outlier",
+      "WBC__outlier",
+      "NEU#__outlier",
+      "LYM#__outlier",
+      "MON#__outlier",
+      "EOS#__outlier",
+      "输血前Hb__outlier",
+      "PLT__outlier",
+      "TBIL__outlier",
+      "DBIL__outlier",
+      "ALT__outlier",
+      "AST__outlier",
+      "血袋储存时长__outlier"
+    ],
+    "imputer": {
+      "categorical_columns": [
+        "性别",
+        "血型",
+        "肝",
+        "脾",
+        "基因型"
+      ],
+      "categorical_fill_values": {
+        "基因型": "β型",
+        "性别": "男",
+        "肝": "正常",
+        "脾": "正常",
+        "血型": "O型"
+      },
+      "categorical_levels": {},
+      "categorical_strategy": "mode",
+      "column_strategies": {
+        "ALT": "mice",
+        "AST": "mice",
+        "DBIL": "mice",
+        "EOS#": "mice",
+        "LYM#": "mice",
+        "MON#": "mice",
+        "NEU#": "mice",
+        "PLT": "mice",
+        "TBIL": "mice",
+        "WBC": "mice",
+        "体重": "mice",
+        "基因型": "mode",
+        "年龄": "mice",
+        "性别": "mode",
+        "肝": "mode",
+        "脾": "mode",
+        "血型": "mode",
+        "血袋储存时长": "mice",
+        "输血前Hb": "mice",
+        "输血量": "mice"
+      },
+      "column_strategy_labels": {
+        "ALT": "MICE",
+        "AST": "MICE",
+        "DBIL": "MICE",
+        "EOS#": "MICE",
+        "LYM#": "MICE",
+        "MON#": "MICE",
+        "NEU#": "MICE",
+        "PLT": "MICE",
+        "TBIL": "MICE",
+        "WBC": "MICE",
+        "体重": "MICE",
+        "基因型": "众数填充",
+        "年龄": "MICE",
+        "性别": "众数填充",
+        "肝": "众数填充",
+        "脾": "众数填充",
+        "血型": "众数填充",
+        "血袋储存时长": "MICE",
+        "输血前Hb": "MICE",
+        "输血量": "MICE"
+      },
+      "degenerate_columns": [],
+      "impute_columns": [
+        "输血量",
+        "年龄",
+        "体重",
+        "WBC",
+        "NEU#",
+        "LYM#",
+        "MON#",
+        "EOS#",
+        "输血前Hb",
+        "PLT",
+        "TBIL",
+        "DBIL",
+        "ALT",
+        "AST",
+        "血袋储存时长"
+      ],
+      "mice_categorical": false,
+      "missing_token": "__缺失__",
+      "numeric_columns": [
+        "输血量",
+        "年龄",
+        "体重",
+        "WBC",
+        "NEU#",
+        "LYM#",
+        "MON#",
+        "EOS#",
+        "输血前Hb",
+        "PLT",
+        "TBIL",
+        "DBIL",
+        "ALT",
+        "AST",
+        "血袋储存时长"
+      ],
+      "numeric_fill_values": {
+        "ALT": 26.0,
+        "AST": 35.0,
+        "DBIL": 12.1,
+        "EOS#": 0.12,
+        "LYM#": 2.045,
+        "MON#": 0.36,
+        "NEU#": 3.0149999999999997,
+        "PLT": 316.0,
+        "TBIL": 35.1,
+        "WBC": 5.91,
+        "体重": 32.0,
+        "年龄": 13.0,
+        "血袋储存时长": 13.004999999999999,
+        "输血前Hb": 77.0,
+        "输血量": 2.0
+      },
+      "strategy": "mice"
+    },
+    "numeric_columns": [
+      "输血量",
+      "年龄",
+      "体重",
+      "WBC",
+      "NEU#",
+      "LYM#",
+      "MON#",
+      "EOS#",
+      "输血前Hb",
+      "PLT",
+      "TBIL",
+      "DBIL",
+      "ALT",
+      "AST",
+      "血袋储存时长"
+    ],
+    "outlier": {
+      "bounds": {
+        "ALT": {
+          "lower": 0.0,
+          "upper": 108.0
+        },
+        "AST": {
+          "lower": 0.0,
+          "upper": 87.5
+        },
+        "DBIL": {
+          "lower": 0.0,
+          "upper": 28.6
+        },
+        "EOS#": {
+          "lower": 0.0,
+          "upper": 0.46
+        },
+        "LYM#": {
+          "lower": 0.0,
+          "upper": 5.0225
+        },
+        "MON#": {
+          "lower": 0.0,
+          "upper": 0.985
+        },
+        "NEU#": {
+          "lower": 0.0,
+          "upper": 7.5275
+        },
+        "PLT": {
+          "lower": 0.0,
+          "upper": 758.0
+        },
+        "TBIL": {
+          "lower": 0.0,
+          "upper": 94.2875
+        },
+        "WBC": {
+          "lower": 0.0,
+          "upper": 13.27
+        },
+        "体重": {
+          "lower": 5.6875,
+          "upper": 60.5875
+        },
+        "年龄": {
+          "lower": 2.0,
+          "upper": 26.0
+        },
+        "血袋储存时长": {
+          "lower": 0.0,
+          "upper": 28.995
+        },
+        "输血前Hb": {
+          "lower": 36.5,
+          "upper": 112.5
+        }
+      },
+      "excluded_columns": [
+        "输血量",
+        "基因型",
+        "性别",
+        "肝",
+        "脾",
+        "血型"
+      ],
+      "flag_as_feature": false,
+      "flag_suffix": "__outlier",
+      "method": "iqr_winsorize",
+      "multiplier": 1.5,
+      "overridden_columns": [],
+      "skipped_columns": []
+    },
+    "scaler": {
+      "columns": [
+        "输血量",
+        "年龄",
+        "体重",
+        "WBC",
+        "NEU#",
+        "LYM#",
+        "MON#",
+        "EOS#",
+        "输血前Hb",
+        "PLT",
+        "TBIL",
+        "DBIL",
+        "ALT",
+        "AST",
+        "血袋储存时长"
+      ],
+      "fit_rows": 426,
+      "stats": {
+        "ALT": {
+          "mean": 36.0968268719,
+          "std": 28.8910277019
+        },
+        "AST": {
+          "mean": 40.954831981,
+          "std": 20.989423499
+        },
+        "DBIL": {
+          "mean": 12.7217332605,
+          "std": 5.1758971444
+        },
+        "EOS#": {
+          "mean": 0.1590375587,
+          "std": 0.1318655009
+        },
+        "LYM#": {
+          "mean": 2.3972844901,
+          "std": 1.1771055523
+        },
+        "MON#": {
+          "mean": 0.4212366343,
+          "std": 0.2394474156
+        },
+        "NEU#": {
+          "mean": 3.4418896714,
+          "std": 1.7547065926
+        },
+        "PLT": {
+          "mean": 347.4342723005,
+          "std": 190.2754653709
+        },
+        "TBIL": {
+          "mean": 38.5497173706,
+          "std": 18.0517288119
+        },
+        "WBC": {
+          "mean": 6.576314554,
+          "std": 2.9823057665
+        },
+        "体重": {
+          "mean": 33.780721831,
+          "std": 10.6628189768
+        },
+        "年龄": {
+          "mean": 13.5563380282,
+          "std": 4.8122369173
+        },
+        "血袋储存时长": {
+          "mean": 14.2008685446,
+          "std": 6.6437148947
+        },
+        "输血前Hb": {
+          "mean": 73.2406103286,
+          "std": 16.1807997447
+        },
+        "输血量": {
+          "mean": 2.2159624413,
+          "std": 0.5886872788
+        }
+      },
+      "strategy": "standard"
+    },
+    "target": "输血后Hb"
+  },
+  "run_id": "20261214T205532",
+  "selection": {
+    "cascade_order": [
+      "lasso",
+      "vif"
+    ],
+    "combination": "cascade",
+    "correlation_applied": false,
+    "correlation_dropped": [],
+    "correlation_dropped_diagnostic": [
+      {
+        "correlation": 0.904357,
+        "dropped": "NEU#",
+        "dropped_target_corr": 0.249849,
+        "kept": "WBC",
+        "kept_target_corr": 0.315769
+      }
+    ],
+    "correlation_method": "spearman",
+    "correlation_threshold": 0.9,
+    "cv_external_warning": "变量筛选在完整训练集上完成（最终模型口径：在全训练集上拟合并筛选，测试集、内部时间验证段与外部集均未参与，不属于数据泄漏）；若常规 CV 沿用同一份全训练集筛选结果，其指标可能偏乐观，嵌套参考请以第 4 阶段嵌套交叉验证的外层 R² 为准。",
+    "enabled": true,
+    "fallback": "",
+    "lasso_alpha": 0.6731911493,
+    "lasso_alpha_source": "cv",
+    "lasso_selection_criterion": "1se",
+    "method_selected": {
+      "lasso": [
+        "EOS#",
+        "LYM#",
+        "PLT",
+        "WBC",
+        "体重",
+        "年龄",
+        "性别",
+        "肝",
+        "脾=正常",
+        "血型=A型",
+        "输血前Hb",
+        "输血量"
+      ],
+      "vif": [
+        "EOS#",
+        "LYM#",
+        "PLT",
+        "WBC",
+        "体重",
+        "年龄",
+        "性别",
+        "肝",
+        "脾=正常",
+        "血型=A型",
+        "输血前Hb",
+        "输血量"
+      ]
+    },
+    "method_skipped": {},
+    "methods": [
+      "vif",
+      "lasso"
+    ],
+    "n_candidates": 24,
+    "n_selected": 12,
+    "riley": {
+      "difference": 0,
+      "expected_r2": null,
+      "expected_r2_source": "未填写",
+      "items": [
+        {
+          "columns": [
+            "EOS#"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "EOS#"
+        },
+        {
+          "columns": [
+            "LYM#"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "LYM#"
+        },
+        {
+          "columns": [
+            "PLT"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "PLT"
+        },
+        {
+          "columns": [
+            "WBC"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "WBC"
+        },
+        {
+          "columns": [
+            "体重"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "体重"
+        },
+        {
+          "columns": [
+            "年龄"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "年龄"
+        },
+        {
+          "columns": [
+            "性别"
+          ],
+          "kind": "二分类直通",
+          "n_parameters": 1,
+          "variable": "性别"
+        },
+        {
+          "columns": [
+            "肝"
+          ],
+          "kind": "二分类直通",
+          "n_parameters": 1,
+          "variable": "肝"
+        },
+        {
+          "columns": [
+            "脾=正常"
+          ],
+          "kind": "分类变量（哑变量逐列计）",
+          "n_parameters": 1,
+          "variable": "脾"
+        },
+        {
+          "columns": [
+            "血型=A型"
+          ],
+          "kind": "分类变量（哑变量逐列计）",
+          "n_parameters": 1,
+          "variable": "血型"
+        },
+        {
+          "columns": [
+            "输血前Hb"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "输血前Hb"
+        },
+        {
+          "columns": [
+            "输血量"
+          ],
+          "kind": "连续/二分类直通",
+          "n_parameters": 1,
+          "variable": "输血量"
+        }
+      ],
+      "n_parameters": 12,
+      "n_train": 426,
+      "n_variables": 12,
+      "note": "P 按设计矩阵列数（自由度）计：分类变量按哑变量逐列计入，二分类直通/连续变量各计 1 列；若只数变量名会得到 12 个，少计 0 个。",
+      "optimism_delta": 0.03,
+      "result": {
+        "base_n": null,
+        "base_n_raw": null,
+        "chosen": "",
+        "expected_r2": null,
+        "message": "需填写预期 R² 才能计算",
+        "n_parameters": 12,
+        "note": "",
+        "optimism_delta": 0.03,
+        "recommended_n": null,
+        "shrinkage": 0.9,
+        "valid": false,
+        "variants": []
+      },
+      "sensitivity": [
+        {
+          "base_n": 1019,
+          "chosen": "R² 下调 0.03 后重算（R²=0.07）",
+          "message": "",
+          "plus_p_n": 1031,
+          "r2": 0.1,
+          "r2_minus_n": 1483,
+          "recommended_n": 1483
+        },
+        {
+          "base_n": 478,
+          "chosen": "R² 下调 0.03 后重算（R²=0.17）",
+          "message": "",
+          "plus_p_n": 490,
+          "r2": 0.2,
+          "r2_minus_n": 574,
+          "recommended_n": 574
+        },
+        {
+          "base_n": 296,
+          "chosen": "R² 下调 0.03 后重算（R²=0.27）",
+          "message": "",
+          "plus_p_n": 308,
+          "r2": 0.3,
+          "r2_minus_n": 337,
+          "recommended_n": 337
+        },
+        {
+          "base_n": 205,
+          "chosen": "R² 下调 0.03 后重算（R²=0.37）",
+          "message": "",
+          "plus_p_n": 217,
+          "r2": 0.4,
+          "r2_minus_n": 227,
+          "recommended_n": 227
+        },
+        {
+          "base_n": 148,
+          "chosen": "R² 下调 0.03 后重算（R²=0.47）",
+          "message": "",
+          "plus_p_n": 160,
+          "r2": 0.5,
+          "r2_minus_n": 163,
+          "recommended_n": 163
+        }
+      ],
+      "shrinkage": 0.9,
+      "shrinkage_source": "默认",
+      "shrinkage_source_raw": "内置",
+      "uncounted": {
+        "extra_parameters_if_modeled": 0,
+        "interactions": [],
+        "spline_columns": []
+      }
+    },
+    "rule": "cascade",
+    "rule_warning": "",
+    "selected_features": [
+      "输血量",
+      "年龄",
+      "体重",
+      "WBC",
+      "LYM#",
+      "EOS#",
+      "输血前Hb",
+      "PLT",
+      "性别",
+      "血型=A型",
+      "肝",
+      "脾=正常"
+    ],
+    "spv": 35.5,
+    "spv_warning": "",
+    "vif_dropped": [],
+    "vif_excluded_categoricals": [
+      "基因型=β型",
+      "基因型=混合型",
+      "性别",
+      "肝",
+      "脾=正常",
+      "脾=肿大",
+      "血型=A型",
+      "血型=B型",
+      "血型=O型"
+    ],
+    "vif_scope_note": "VIF 仅在连续变量间计算与迭代剔除；分类变量（含独热列）不参与 VIF，判定恒为「通过」，表中 VIF 数值标「不适用」。",
+    "vif_threshold": 10.0,
+    "vote_k": null
+  },
+  "target": "输血后Hb",
+  "training": {
+    "cv_mae": 4.57766,
+    "cv_metric_source": "逐折筛选（每折仅在训练子集内拟合筛选）",
+    "cv_r2": 0.89115,
+    "cv_r2_global": 0.9018152467,
+    "cv_rmse": 5.80132,
+    "n_test": 183,
+    "n_train": 426,
+    "tuning_method": "bayes",
+    "tuning_note": ""
+  },
+  "value_labels": {
+    "基因型": {
+      "α型": "0",
+      "β型": "1",
+      "混合型": "2"
+    },
+    "性别": {
+      "女": "0",
+      "男": "1"
+    },
+    "肝": {
+      "正常": "0",
+      "肿大": "1"
+    },
+    "脾": {
+      "正常": "0",
+      "肿大": "1"
+    },
+    "血型": {
+      "AB型": "3",
+      "A型": "0",
+      "B型": "1",
+      "O型": "2"
+    }
+  },
+  "algorithm_display": "XGBoost（代理模型）",
+  "is_proxy": true,
+  "proxy": {
+    "is_proxy": true,
+    "deployment_algorithm": "xgboost",
+    "deployment_algorithm_cn": "XGBoost",
+    "proxy_of": "gaussian_process",
+    "proxy_of_cn": "高斯过程",
+    "reason": "最佳模型（高斯过程）的数学形式依赖训练点，随包发布等同于发布训练数据；外部演示改用树模型代理（只保留分裂阈值，不含样本行）。",
+    "source": "候选模型文件",
+    "params": {
+      "objective": "reg:squarederror",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 0.8,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": false,
+      "eval_metric": null,
+      "feature_types": null,
+      "gamma": 0.5,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.05,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 3,
+      "max_leaves": null,
+      "min_child_weight": 1.0,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "random_state": 1324027939,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 1.0,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": 0
+    },
+    "proxy_metrics_test": {
+      "r2": 0.859408,
+      "rmse": 6.041677,
+      "mae": 4.70122,
+      "n": 183
+    },
+    "proxy_of_metrics_test": {
+      "mae": 4.6959975382,
+      "n": 183,
+      "r2": 0.867612549,
+      "rmse": 5.8627411553
+    },
+    "feature_names": [
+      "输血量",
+      "年龄",
+      "体重",
+      "WBC",
+      "LYM#",
+      "EOS#",
+      "输血前Hb",
+      "PLT",
+      "性别",
+      "血型=A型",
+      "肝",
+      "脾=正常"
+    ],
+    "synthetic_background": {
+      "included": false,
+      "note": "部署包不含背景数据。树模型使用 TreeExplainer（不依赖背景）；组内包的最佳模型 GPR 用模型自带训练点固定种子抽 60 行作 KernelSHAP 背景（不新增泄露面，仅限组内使用）；其它非树模型若无背景则退化为零背景近似，并在页面明确标注。"
+    },
+    "generated_at": "2026-12-14T22:27:31",
+    "notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程。"
+  },
+  "notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程；最佳模型依赖训练点，无法在不泄露数据的前提下对外发布。"
+}

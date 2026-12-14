@@ -1,0 +1,16 @@
+# Streamlit Cloud 部署依赖（固定版本）
+# 关键：pyarrow 必须锁在 numpy 1.26 兼容线，否则 st.dataframe 会因 pyarrow>=20 需要 numpy 2 而崩溃。
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.3.2
+xgboost==2.1.4
+lightgbm==4.7.0
+shap==0.48.0
+streamlit==1.66.1
+altair==6.3.0
+pyarrow==16.1.0
+joblib==1.6.0
+# Excel 上传适配：云端只按本文件装依赖（本地开发环境通常已预装，容易漏掉）。
+# openpyxl 读 .xlsx；xlrd 读老版 .xls。两者均为纯 Python 包，与 numpy 1.26 线无冲突。
+openpyxl==3.1.5
+xlrd==2.0.1

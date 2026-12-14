@@ -1,0 +1,20 @@
+# ---- 平台生成的部署包忽略规则 ----
+# 数据与运行目录（含真实病例数据，绝不入库）
+data/
+结果/
+runs/
+outputs/
+*.db
+*.sqlite
+*.sqlite3
+# 密钥与本地环境
+.secrets/
+.env
+.env.*
+secrets.toml
+*.pem
+*.key
+# 本地缓存
+__pycache__/
+*.pyc
+.DS_Store
