@@ -1,7 +1,7 @@
 {
   "include_shap": true,
   "run_id": "20261214T205532",
-  "config_sha256": "c361da61150470e6b775f3fa7b66edb8eaefdb146f7f7fd18a20ea8363f7e672",
+  "config_sha256": "",
   "note": "由平台「建模配置 → 9. 模型部署」生成；切换 SHAP 开关后需重新生成部署包",
   "is_proxy": true,
   "proxy_of": "gaussian_process",
