@@ -94,14 +94,41 @@ def _numeric_bounds(item: dict) -> tuple[float | None, float | None]:
     return (float(low) if low is not None else None, float(high) if high is not None else None)
 
 
-def _numeric_default_step(item: dict) -> tuple[float, float]:
-    """数值特征的默认录入值（均值/中位数兜底）与加减步长（按标准差量级）。"""
+def _numeric_default_step(item: dict) -> tuple[float, float, bool]:
+    """数值特征的默认录入值、加减步长与是否整数型。
+
+    参数:
+        item (dict): feature_schema 中单个数值特征（含 fill_value/scale/min/max）。
+
+    返回:
+        tuple[float, float, bool]: (默认值, 步长, 是否整数型)。
+
+    逻辑:
+        1. 默认值优先取训练集中位数（典型真实患者，比均值更"像真实数据"），均值兜底；
+        2. 整数型判定：默认值与训练集 min/max 都接近整数、且范围跨度 ≥ 1
+           （如输血量单位数、年龄、血小板计数）；此时默认取整、步长 = 1，
+           输入框按整数显示（%.0f），避免出现"输血量 2.22"这类非真实数值；
+        3. 非整数型按标准差量级给步长（0.01/0.1/1 …），显示保留 2 位小数。
+    """
     scale = item.get("scale") or {}
-    default = scale.get("mean", item.get("fill_value", 0.0))
+    raw_default = item.get("fill_value", scale.get("mean", 0.0))
     try:
-        default = float(default)
+        default = float(raw_default)
     except (TypeError, ValueError):
         default = 0.0
+    low, high = _numeric_bounds(item)
+
+    def _near_int(value: float | None) -> bool:
+        return value is None or abs(value - round(value)) < 1e-6
+
+    is_int = (
+        _near_int(default)
+        and _near_int(low)
+        and _near_int(high)
+        and (low is None or high is None or (high - low) >= 1)
+    )
+    if is_int:
+        return float(round(default)), 1.0, True
     try:
         std = abs(float(scale.get("std") or 0.0))
     except (TypeError, ValueError):
@@ -110,7 +137,7 @@ def _numeric_default_step(item: dict) -> tuple[float, float]:
         step = 10 ** (math.floor(math.log10(std)) - 1)
     else:
         step = 0.1
-    return default, float(f"{step:.6g}")
+    return default, float(f"{step:.6g}"), False
 
 
 def _contribution_frame(contributions: list[dict], base_value: float) -> pd.DataFrame:
@@ -188,6 +215,10 @@ def inject_css() -> None:
 
 def _format_algorithm(bundle: ModelBundle, flags: dict) -> str:
     """返回面向用户的算法展示文案（代理模型必须说明线上代理 vs 论文最佳模型）。"""
+    if flags.get("deployment_mode") == "synthetic_gpr":
+        # 合成数据重拟合的 GPR：is_proxy=False，但训练点为合成队列，
+        # 算法名按「高斯过程（GPR）」展示，合成口径由页面横幅与模型信息说明。
+        return "高斯过程（GPR）"
     if flags.get("is_proxy"):
         return (
             f"{flags.get('deployment_algorithm_cn') or 'XGBoost'}（线上演示代理；"
@@ -299,6 +330,13 @@ def main() -> None:
             "最佳模型依赖训练点，无法在不泄露数据的前提下对外发布；"
             "如需复现最佳结果，请使用复现包内的代码与参数在自有数据上运行。"
         )
+    if flags.get("deployment_mode") == "synthetic_gpr":
+        # 合成数据重拟合 GPR：模型形式与论文最佳模型一致、is_proxy=False，
+        # 但训练点为合成队列，属「如实说明」而非代理告警——用 info 级横幅。
+        st.info(
+            "本页模型为高斯过程（GPR）·合成数据重拟合：模型形式与论文最佳模型一致，"
+            "训练点为合成队列，性能与论文值存在差距。"
+        )
     if flags.get("deployment_mode") == "internal_champion":
         st.error(
             "本部署包为**组内使用版**：直接加载最佳模型"
@@ -330,13 +368,14 @@ def main() -> None:
             label = item["name"] + ("（数值）" if item["kind"] == "numeric" else "（类别）")
             if item["kind"] == "numeric":
                 low, high = _numeric_bounds(item)
-                default, step = _numeric_default_step(item)
+                default, step, is_int = _numeric_default_step(item)
                 tip = (
                     f"训练集合理范围 [{low:g}, {high:g}]" if (low is not None and high is not None)
                     else "缺少训练集范围信息，请按临床经验录入"
                 )
                 record[item["name"]] = column.number_input(
-                    label, value=default, step=step, format="%.2f", help=tip
+                    label, value=default, step=step,
+                    format="%.0f" if is_int else "%.2f", help=tip
                 )
             else:
                 categories = list(item.get("categories", []))
@@ -527,8 +566,12 @@ def main() -> None:
         info_rows = [
             {"项目": "运行号", "值": bundle.run_id},
             {"项目": "算法", "值": (
-                f"{bundle.algorithm}（线上演示代理，论文最佳模型：{flags.get('proxy_of_cn') or '高斯过程'}）"
-                if flags.get("is_proxy") else bundle.algorithm
+                f"{flags.get('deployment_algorithm_cn') or bundle.algorithm}（合成数据重拟合；论文最佳模型指标见下方对照）"
+                if flags.get("deployment_mode") == "synthetic_gpr"
+                else (
+                    f"{bundle.algorithm}（线上演示代理，论文最佳模型：{flags.get('proxy_of_cn') or '高斯过程'}）"
+                    if flags.get("is_proxy") else bundle.algorithm
+                )
             )},
             {"项目": "结局列", "值": target},
             {"项目": "入模特征数", "值": str(len(bundle.feature_names))},
