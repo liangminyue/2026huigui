@@ -1,7 +1,7 @@
 {
   "include_shap": true,
-  "run_id": "20261214T205532",
-  "config_sha256": "c361da61150470e6b775f3fa7b66edb8eaefdb146f7f7fd18a20ea8363f7e672",
+  "run_id": "20261215T123917",
+  "config_sha256": "11bea90a1afb8b0810dabb3343c2e995c79e9092c1de03a2f13884e686280c6e",
   "note": "由平台「建模配置 → 9. 模型部署」生成；切换 SHAP 开关后需重新生成部署包",
   "is_proxy": true,
   "proxy_of": "gaussian_process",
@@ -9,16 +9,16 @@
   "deployment_algorithm": "xgboost",
   "deployment_algorithm_cn": "XGBoost",
   "proxy_metrics_test": {
-    "r2": 0.859408,
-    "rmse": 6.041677,
-    "mae": 4.70122,
+    "r2": 0.86274,
+    "rmse": 5.969665,
+    "mae": 4.698335,
     "n": 183
   },
   "proxy_of_metrics_test": {
-    "mae": 4.6959975382,
+    "mae": 4.5296962506,
     "n": 183,
-    "r2": 0.867612549,
-    "rmse": 5.8627411553
+    "r2": 0.8744027151,
+    "rmse": 5.7104118986
   },
   "proxy_notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程。",
   "deployment_mode": "proxy",
@@ -33,7 +33,7 @@
   "prediction_interval": {
     "method": "residual_conformal",
     "level": "95%",
-    "quantile": 12.309891,
+    "quantile": 12.765633,
     "calibration": "internal_validation",
     "n_calibration": 183,
     "coverage": null
