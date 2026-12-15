@@ -1,7 +1,7 @@
 {
   "algorithm": "xgboost",
-  "config_sha256": "11bea90a1afb8b0810dabb3343c2e995c79e9092c1de03a2f13884e686280c6e",
-  "created_at": "2026-12-15T12:41:06",
+  "config_sha256": "c361da61150470e6b775f3fa7b66edb8eaefdb146f7f7fd18a20ea8363f7e672",
+  "created_at": "2026-12-15T21:11:30",
   "feature_schema": {
     "categorical_columns": [
       "性别",
@@ -435,55 +435,55 @@
   "metrics": {
     "ci": {
       "mae": {
-        "ci_lower": 4.0192831555,
+        "ci_lower": 4.1924327608,
         "ci_method": "percentile",
-        "ci_upper": 5.0305453239,
-        "estimate": 4.5296962506
+        "ci_upper": 5.210910146,
+        "estimate": 4.6959975382
       },
       "mape": {
-        "ci_lower": 4.3900714386,
+        "ci_lower": 4.5708467509,
         "ci_method": "percentile",
-        "ci_upper": 5.523102325,
-        "estimate": 4.9668365788
+        "ci_upper": 5.7401490391,
+        "estimate": 5.1727647249
       },
       "mse": {
-        "ci_lower": 25.6227199276,
+        "ci_lower": 26.9039885396,
         "ci_method": "percentile",
-        "ci_upper": 39.8092671883,
-        "estimate": 32.6088040517
+        "ci_upper": 42.3919362843,
+        "estimate": 34.371733854
       },
       "r2": {
-        "ci_lower": 0.8363632038,
+        "ci_lower": 0.8289952545,
         "ci_method": "percentile",
-        "ci_upper": 0.9036127462,
-        "estimate": 0.8744027151
+        "ci_upper": 0.8960461631,
+        "estimate": 0.867612549
       },
       "rmse": {
-        "ci_lower": 5.0618889635,
+        "ci_lower": 5.1869054475,
         "ci_method": "percentile",
-        "ci_upper": 6.3094581505,
-        "estimate": 5.7104118986
+        "ci_upper": 6.5109089897,
+        "estimate": 5.8627411553
       }
     },
     "test": {
-      "r2": 0.86274,
-      "rmse": 5.969665,
-      "mae": 4.698335,
+      "r2": 0.859408,
+      "rmse": 6.041677,
+      "mae": 4.70122,
       "n": 183
     },
     "train": {
-      "mae": 3.8980066256,
-      "mape": 4.4293708534,
-      "mse": 24.7816501099,
+      "mae": 3.1670596851,
+      "mape": 3.5598932188,
+      "mse": 17.1861074148,
       "n": 426,
-      "r2": 0.9295467232,
-      "rmse": 4.978117125
+      "r2": 0.9511405585,
+      "rmse": 4.1456130325
     },
     "proxy_of": {
-      "mae": 4.5296962506,
+      "mae": 4.6959975382,
       "n": 183,
-      "r2": 0.8744027151,
-      "rmse": 5.7104118986
+      "r2": 0.867612549,
+      "rmse": 5.8627411553
     }
   },
   "model_features": [
@@ -932,7 +932,7 @@
     },
     "target": "输血后Hb"
   },
-  "run_id": "20261215T123917",
+  "run_id": "20261215T205447",
   "selection": {
     "cascade_order": [
       "lasso",
@@ -1211,11 +1211,11 @@
     "cv_mae": 4.57766,
     "cv_metric_source": "逐折筛选（每折仅在训练子集内拟合筛选）",
     "cv_r2": 0.89115,
-    "cv_r2_global": 0.898800548,
+    "cv_r2_global": 0.9018152467,
     "cv_rmse": 5.80132,
     "n_test": 183,
     "n_train": 426,
-    "tuning_method": "none",
+    "tuning_method": "bayes",
     "tuning_note": ""
   },
   "value_labels": {
@@ -1266,7 +1266,7 @@
       "enable_categorical": false,
       "eval_metric": null,
       "feature_types": null,
-      "gamma": 0.0,
+      "gamma": 0.5,
       "grow_policy": null,
       "importance_type": null,
       "interaction_constraints": null,
@@ -1275,7 +1275,7 @@
       "max_cat_threshold": null,
       "max_cat_to_onehot": null,
       "max_delta_step": null,
-      "max_depth": 4,
+      "max_depth": 3,
       "max_leaves": null,
       "min_child_weight": 1.0,
       "missing": NaN,
@@ -1289,22 +1289,22 @@
       "reg_lambda": 1.0,
       "sampling_method": null,
       "scale_pos_weight": null,
-      "subsample": 0.8,
+      "subsample": 1.0,
       "tree_method": "hist",
       "validate_parameters": null,
       "verbosity": 0
     },
     "proxy_metrics_test": {
-      "r2": 0.86274,
-      "rmse": 5.969665,
-      "mae": 4.698335,
+      "r2": 0.859408,
+      "rmse": 6.041677,
+      "mae": 4.70122,
       "n": 183
     },
     "proxy_of_metrics_test": {
-      "mae": 4.5296962506,
+      "mae": 4.6959975382,
       "n": 183,
-      "r2": 0.8744027151,
-      "rmse": 5.7104118986
+      "r2": 0.867612549,
+      "rmse": 5.8627411553
     },
     "candidates_comparison": {
       "criterion": "internal_validation_r2（真实内部验证集 R² 高者上架）",
@@ -1315,9 +1315,9 @@
           "algorithm": "gaussian_process",
           "available": true,
           "metrics_test": {
-            "r2": 0.826753,
-            "rmse": 6.706725,
-            "mae": 5.362356,
+            "r2": 0.778935,
+            "rmse": 7.575945,
+            "mae": 6.155351,
             "n": 183
           },
           "detail": {
@@ -1333,10 +1333,10 @@
               "pool_nn_min": 0.3715738929219361,
               "reference_rows": 426
             },
-            "fit_seconds": 7.9,
-            "kernel_prior": "RBF(length_scale=4.75)",
-            "kernel_fitted": "RBF(length_scale=3.01)",
-            "alpha": 0.1
+            "fit_seconds": 39.4,
+            "kernel_prior": "Matern(length_scale=5, nu=2.5)",
+            "kernel_fitted": "Matern(length_scale=1.91, nu=2.5)",
+            "alpha": 0.05
           },
           "selected": false
         },
@@ -1345,9 +1345,9 @@
           "algorithm": "xgboost",
           "source": "候选模型文件",
           "metrics_test": {
-            "r2": 0.86274,
-            "rmse": 5.969665,
-            "mae": 4.698335,
+            "r2": 0.859408,
+            "rmse": 6.041677,
+            "mae": 4.70122,
             "n": 183
           },
           "selected": true
@@ -1372,7 +1372,7 @@
       "included": false,
       "note": "部署包不含背景数据。树模型使用 TreeExplainer（不依赖背景）；组内包的最佳模型 GPR 用模型自带训练点固定种子抽 60 行作 KernelSHAP 背景（不新增泄露面，仅限组内使用）；其它非树模型若无背景则退化为零背景近似，并在页面明确标注。"
     },
-    "generated_at": "2026-12-15T13:23:04",
+    "generated_at": "2026-12-15T22:27:26",
     "notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程。"
   },
   "notice": "线上演示使用 XGBoost 代理，论文报告的最佳模型为高斯过程；最佳模型依赖训练点，无法在不泄露数据的前提下对外发布。"
